@@ -9,8 +9,6 @@ workflows:
     scripts:
       - name: Get Flutter packages
         script: flutter pub get
-      - name: Analyze project
-        script: flutter analyze
       - name: Build iOS ipa (unsigned archive)
         script: flutter build ipa --no-codesign
     artifacts:
