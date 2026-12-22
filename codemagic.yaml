@@ -11,5 +11,11 @@ workflows:
         script: flutter pub get
       - name: Build iOS ipa (unsigned archive)
         script: flutter build ipa --no-codesign
+        - name: Create unsigned IPA
+        script: |
+          mkdir -p build/ios/ipa/Payload
+          cp -r build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app build/ios/ipa/Payload/
+          cd build/ios/ipa
+          zip -r clip_display_app_unsigned.ipa Payload
     artifacts:
       - build/ios/ipa/*.ipa
